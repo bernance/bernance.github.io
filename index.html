@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bernard Worthy Izuchukwu | Portfolio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffd700;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.1em;
+        }
+
+        header a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2 {
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            color: #1e3c72;
+        }
+
+        .skills, .projects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .skill {
+            background: #e0f0ff;
+            color: #1e3c72;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s, color 0.3s;
+            cursor: default;
+        }
+
+        .skill:hover {
+            transform: translateY(-5px);
+            background: #1e3c72;
+            color: #fff;
+        }
+
+        .project {
+            background: #1e3c72;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1 1 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            color: #fff;
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .project a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1e3c72;
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .skills, .projects {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="assets/images/profile.jpg" alt="Bernard Worthy Izuchukwu" class="profile-img">
+    <h1>Bernard Worthy Izuchukwu</h1>
+    <p>AI & Machine Learning Enthusiast | Data Analyst | Backend Developer</p>
+    <p>
+        <a href="mailto:worthyizuchukwu@gmail.com">worthyizuchukwu@gmail.com</a> | 
+        <a href="https://github.com/bernance" target="_blank">GitHub</a> | 
+        <a href="https://www.linkedin.com/in/worthy-bernard-77b58518b" target="_blank">LinkedIn</a>
+    </p>
+</header>
+
+<section>
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="skill">Python</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">NumPy</div>
+        <div class="skill">Matplotlib</div>
+        <div class="skill">FastAPI</div>
+        <div class="skill">PostgreSQL</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">Git</div>
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="project">
+            <a href="https://github.com/bernance/From-Data-to-Decision/tree/main/Netflix%20EDA%20project" target="_blank">Netflix EDA Project</a>
+            <p>Explored and analyzed Netflix titles dataset. Cleaned data, performed EDA, and prepared it for machine learning tasks.</p>
+        </div>
+        <div class="project">
+            <a href="https://github.com/bernance/From-Data-to-Decision/tree/main/Student%20performance" target="_blank">Student Performance Prediction</a>
+            <p>Built predictive models analyzing student habits and academic performance. Identified habits with the most impact on scores.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Experience</h2>
+    <ul>
+        <li><strong>ALX Student Intern</strong> — Software Development (May 2023 – Aug 2024, Abuja, Nigeria)</li>
+        <li><strong>Intern</strong> — National Center for Artificial Intelligence and Robotics Nigeria (May 2023 – Sep 2023, Abuja, Nigeria)</li>
+        <li><strong>Flutter Intern</strong> — Zuri Team, Inc. (Sep 2022 – May 2023, Nigeria)</li>
+        <li><strong>Product Design Intern</strong> — Zuri Inc (May 2022 – Sep 2022, Abuja, Nigeria)</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <p><strong>Federal University of Technology Owerri</strong> — Bachelor of Science, Computer Science (2017 – 2023)</p>
+</section>
+
+<footer>
+    &copy; 2025 Bernard Worthy Izuchukwu
+</footer>
+
+</body>
+</html>
