@@ -1,191 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bernard Worthy Izuchukwu | Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f9f9f9;
-            color: #333;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bernard Izuchukwu – AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+:root{
+  --bg:#E9EEF2; --surface:#F7F9FB; --ink:#10233B; --muted:#51647B; --line:#C5D0DB;
+  --signal:#2B3CF0; --warn:#E8A317; --bad:#D2392F; --ok:#1E8F6A;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1624; --surface:#14233A; --ink:#E6EDF5; --muted:#93A5BA; --line:#27384F;
+    --signal:#7C8BFF; --warn:#F0B73A; --bad:#FF6B5E; --ok:#4CD1A0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1624; --surface:#14233A; --ink:#E6EDF5; --muted:#93A5BA; --line:#27384F;
+  --signal:#7C8BFF; --warn:#F0B73A; --bad:#FF6B5E; --ok:#4CD1A0; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Newsreader",Georgia,serif}
+h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+header.top .mark{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:22px;font:400 16px "Bricolage Grotesque",sans-serif}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
 
-        header {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            color: #fff;
-            padding: 50px 20px;
-            text-align: center;
-        }
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 88px}
+.hero h1{font-size:clamp(44px,7.2vw,92px);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
+.hero p.lede{font-size:clamp(19px,2.2vw,23px);max-width:34ch;margin:0 0 32px;color:var(--muted)}
+.cta{display:inline-block;background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font:700 16px "Bricolage Grotesque",sans-serif;text-decoration:none}
+.cta.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:10px}
 
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #ffd700;
-            margin-bottom: 20px;
-        }
+/* gauge */
+.gauge{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 28px 24px}
+.gauge svg{display:block;width:100%;height:auto}
+.gauge .read{text-align:center;margin-top:-6px}
+.gauge .score{font:800 56px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.gauge .verdict{font:700 17px "Bricolage Grotesque",sans-serif;margin-top:4px}
+.gauge label{display:block;font:400 15px "Bricolage Grotesque",sans-serif;color:var(--muted);margin:20px 0 8px}
+.gauge input[type=range]{width:100%;accent-color:var(--signal)}
 
-        header h1 {
-            margin: 0;
-            font-size: 2.8em;
-        }
+/* projects */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;margin:0 0 44px;font-weight:800}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:84px}
+.project:last-child{margin-bottom:0}
+.project.flip .copy{order:2}
+.project h3{font-size:clamp(28px,3.4vw,38px);margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
+.project .kind{font:400 16px "Bricolage Grotesque",sans-serif;color:var(--muted);margin:0 0 18px}
+.project p{margin:0 0 16px;max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0;list-style:none}
+.tags li{font:400 14px "Bricolage Grotesque",sans-serif;border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;min-height:300px;display:flex;align-items:center;justify-content:center}
 
-        header p {
-            margin: 10px 0 0;
-            font-size: 1.1em;
-        }
+/* pipeline */
+.pipe{list-style:none;margin:0;padding:0;width:100%}
+.pipe li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);font:400 16px "Bricolage Grotesque",sans-serif}
+.pipe li:last-child{border:0}
+.pipe b{width:11px;height:11px;border-radius:50%;background:var(--signal);flex:none}
+.pipe li.key b{background:var(--warn);box-shadow:0 0 0 5px color-mix(in srgb,var(--warn) 25%,transparent)}
+.pipe small{margin-left:auto;color:var(--muted);font-size:14px;text-align:right}
 
-        header a {
-            color: #ffd700;
-            text-decoration: none;
-            margin: 0 8px;
-        }
+/* phone */
+.phone{width:190px;border:2px solid var(--ink);border-radius:34px;padding:14px;background:var(--bg)}
+.phone .bar{height:6px;width:46px;background:var(--line);border-radius:3px;margin:0 auto 14px}
+.phone .bal{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.phone .sub{font:400 12px "Bricolage Grotesque",sans-serif;color:var(--muted);margin-bottom:14px}
+.env{margin-bottom:10px;font:400 12px "Bricolage Grotesque",sans-serif}
+.env div{display:flex;justify-content:space-between;margin-bottom:4px}
+.env i{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.env i span{display:block;height:100%;background:var(--signal);border-radius:4px}
 
-        section {
-            padding: 40px 20px;
-            max-width: 1000px;
-            margin: auto;
-        }
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{margin:0 0 16px;max-width:50ch}
+.links{list-style:none;padding:0;margin:0;font:700 20px "Bricolage Grotesque",sans-serif}
+.links li{padding:14px 0;border-bottom:1px solid var(--line)}
+.links a{text-decoration:none;display:flex;justify-content:space-between}
+.links a:hover{color:var(--signal)}
+.links span{font-weight:400;font-size:16px;color:var(--muted)}
+footer{padding:40px 0 56px;color:var(--muted);font:400 15px "Bricolage Grotesque",sans-serif}
 
-        h2 {
-            border-bottom: 3px solid #2a5298;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-            color: #1e3c72;
-        }
-
-        .skills, .projects {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .skill {
-            background: #e0f0ff;
-            color: #1e3c72;
-            padding: 15px 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            font-weight: bold;
-            transition: transform 0.3s, background 0.3s, color 0.3s;
-            cursor: default;
-        }
-
-        .skill:hover {
-            transform: translateY(-5px);
-            background: #1e3c72;
-            color: #fff;
-        }
-
-        .project {
-            background: #1e3c72;
-            padding: 20px;
-            border-radius: 10px;
-            flex: 1 1 300px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: transform 0.3s, box-shadow 0.3s;
-            color: #fff;
-        }
-
-        .project:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-        }
-
-        .project a {
-            color: #ffd700;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        ul li {
-            margin-bottom: 10px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #1e3c72;
-            color: #fff;
-        }
-
-        @media (max-width: 600px) {
-            .skills, .projects {
-                flex-direction: column;
-            }
-        }
-    </style>
+@media (max-width:760px){
+  .hero,.project,.about{grid-template-columns:1fr;gap:32px}
+  .project.flip .copy{order:0}
+  nav{gap:16px}
+  .cta.alt{margin:10px 0 0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .gauge .arc{transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1),stroke .3s}
+  .needle{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">Bernard Izuchukwu</a>
+    <nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
 
-<header>
-    <img src="assets/images/profile.jpg" alt="Bernard Worthy Izuchukwu" class="profile-img">
-    <h1>Bernard Worthy Izuchukwu</h1>
-    <p>AI & Machine Learning Enthusiast | Data Analyst | Backend Developer</p>
-    <p>
-        <a href="mailto:worthyizuchukwu@gmail.com">worthyizuchukwu@gmail.com</a> | 
-        <a href="https://github.com/bernance" target="_blank">GitHub</a> | 
-        <a href="https://www.linkedin.com/in/worthy-bernard-77b58518b" target="_blank">LinkedIn</a>
-    </p>
-</header>
-
-<section>
-    <h2>Skills</h2>
-    <div class="skills">
-        <div class="skill">Python</div>
-        <div class="skill">SQL</div>
-        <div class="skill">Pandas</div>
-        <div class="skill">NumPy</div>
-        <div class="skill">Matplotlib</div>
-        <div class="skill">FastAPI</div>
-        <div class="skill">PostgreSQL</div>
-        <div class="skill">MySQL</div>
-        <div class="skill">Git</div>
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>I build models, then I ship the product around them.</h1>
+        <p class="lede">AI/ML engineer in Abuja, working on fraud detection, personal finance, and teaching data science.</p>
+        <a class="cta" href="#work">See my projects</a><a class="cta alt" href="https://github.com/bernance">GitHub</a>
+      </div>
+      <div class="gauge" aria-label="Interactive risk gauge, a preview of the FraudGuard interface">
+        <svg viewBox="0 0 240 140" role="img" aria-hidden="true">
+          <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/>
+          <path id="arc" class="arc" d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="var(--ok)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="78"/>
+          <g class="needle" id="needle" style="transform-origin:120px 120px;transform:rotate(-90deg)">
+            <line x1="120" y1="120" x2="120" y2="48" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <circle cx="120" cy="120" r="9" fill="var(--ink)"/>
+        </svg>
+        <div class="read"><div class="score" id="score">22</div><div class="verdict" id="verdict">Looks fine</div></div>
+        <label for="r">Drag to see how FraudGuard's risk gauge reads</label>
+        <input id="r" type="range" min="0" max="100" value="22">
+      </div>
     </div>
+  </main>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="project">
+      <div class="copy">
+        <h3>FraudGuard</h3>
+        <p class="kind">Fraud detection for Nigerian fintech transactions</p>
+        <p>A Random Forest classifier trained on 100,000 synthetic transactions, served through a FastAPI backend, with a React front end that shows each score on a semicircular risk gauge.</p>
+        <p>The training pipeline splits first and oversamples only the fraud cases in the training set. The scaler is fit on training data alone, so the recall you see on the fraud class is an honest number.</p>
+        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>FastAPI</li><li>React</li></ul>
+      </div>
+      <div class="stage">
+        <ol class="pipe" aria-label="FraudGuard training pipeline">
+          <li><b></b>Generate 100,000 transactions<small>synthetic</small></li>
+          <li><b></b>Stratified train/test split</li>
+          <li class="key"><b></b>Oversample fraud<small>training set only</small></li>
+          <li><b></b>Fit scaler on train, transform both</li>
+          <li><b></b>Random Forest<small>fraud-class recall</small></li>
+          <li><b></b>FastAPI endpoint to risk gauge</li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div class="copy">
+        <h3>Churn prediction</h3>
+        <p class="kind">Finding customers who are likely to leave before they do</p>
+        <p>A classification model that scores each customer's chance of leaving, so a team can reach out to the riskiest ones first instead of guessing.</p>
+        <p>Add one line here on the dataset, the result you're proudest of, and what the business did with it.</p>
+        <ul class="tags"><li>Machine learning</li><li>Classification</li></ul>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 260 180" width="100%" role="img" aria-label="Illustrative chart: customer retention falls faster for high-risk customers">
+          <line x1="30" y1="150" x2="250" y2="150" stroke="var(--line)" stroke-width="2"/>
+          <line x1="30" y1="20" x2="30" y2="150" stroke="var(--line)" stroke-width="2"/>
+          <path d="M30 36 C90 40 150 52 250 62" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 36 C80 60 130 110 250 138" fill="none" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>
+          <text x="150" y="46" fill="var(--muted)" font-size="12" font-family="Bricolage Grotesque,sans-serif">Low risk</text>
+          <text x="168" y="126" fill="var(--muted)" font-size="12" font-family="Bricolage Grotesque,sans-serif">High risk</text>
+          <text x="30" y="170" fill="var(--muted)" font-size="12" font-family="Bricolage Grotesque,sans-serif">Customers still active over time (illustrative)</text>
+        </svg>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="copy">
+        <h3>Bernance</h3>
+        <p class="kind">A personal budgeting app that installs like a native one</p>
+        <p>A progressive web app for tracking spending, with full sign-up, sign-in, and recovery flows on Supabase. It's hosted on GitHub Pages and installs to the home screen on iOS.</p>
+        <ul class="tags"><li>PWA</li><li>Supabase Auth</li><li>GitHub Pages</li><li>iOS install</li></ul>
+      </div>
+      <div class="stage">
+        <div class="phone" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="bal">₦ 84,500</div>
+          <div class="sub">left this month (sample data)</div>
+          <div class="env"><div><span>Food</span><span>60%</span></div><i><span style="width:60%"></span></i></div>
+          <div class="env"><div><span>Transport</span><span>35%</span></div><i><span style="width:35%"></span></i></div>
+          <div class="env"><div><span>Savings</span><span>80%</span></div><i><span style="width:80%"></span></i></div>
+        </div>
+      </div>
+    </article>
+  </div>
 </section>
 
-<section>
-    <h2>Projects</h2>
-    <div class="projects">
-        <div class="project">
-            <a href="https://github.com/bernance/From-Data-to-Decision/tree/main/Netflix%20EDA%20project" target="_blank">Netflix EDA Project</a>
-            <p>Explored and analyzed Netflix titles dataset. Cleaned data, performed EDA, and prepared it for machine learning tasks.</p>
-        </div>
-        <div class="project">
-            <a href="https://github.com/bernance/From-Data-to-Decision/tree/main/Student%20performance" target="_blank">Student Performance Prediction</a>
-            <p>Built predictive models analyzing student habits and academic performance. Identified habits with the most impact on scores.</p>
-        </div>
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2 style="font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;margin:0 0 24px;font-weight:800">About</h2>
+      <p>I studied Computer Science at the Federal University of Technology, Owerri, and now work as a Data Science Facilitator at Telecity, a GIZ and Federal Ministry of Labour and Employment partnership.</p>
+      <p>Teaching keeps me honest. If I can't explain a pipeline step to a class, I probably haven't understood why it's there.</p>
     </div>
+    <div id="contact">
+      <ul class="links" style="margin-top:8px">
+        <li><a href="https://github.com/bernance">GitHub <span>bernance</span></a></li>
+        <li><a href="mailto:worthyizuchukwu@gmail.com">Email <span>worthyizuchukwu@gmail.com</span></a></li>
+        <li><a href="tel:+2349071870810">Phone <span>+234 907 187 0810</span></a></li>
+        <li><a href="https://www.linkedin.com/in/worthy-bernard-77b58518b">LinkedIn <span>worthy-bernard</span></a></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section>
-    <h2>Experience</h2>
-    <ul>
-        <li><strong>ALX Student Intern</strong> — Software Development (May 2023 – Aug 2024, Abuja, Nigeria)</li>
-        <li><strong>Intern</strong> — National Center for Artificial Intelligence and Robotics Nigeria (May 2023 – Sep 2023, Abuja, Nigeria)</li>
-        <li><strong>Flutter Intern</strong> — Zuri Team, Inc. (Sep 2022 – May 2023, Nigeria)</li>
-        <li><strong>Product Design Intern</strong> — Zuri Inc (May 2022 – Sep 2022, Abuja, Nigeria)</li>
-    </ul>
-</section>
+<div class="wrap"><footer>Bernard Izuchukwu, Abuja, Nigeria</footer></div>
 
-<section>
-    <h2>Education</h2>
-    <p><strong>Federal University of Technology Owerri</strong> — Bachelor of Science, Computer Science (2017 – 2023)</p>
-</section>
-
-<footer>
-    &copy; 2025 Bernard Worthy Izuchukwu
-</footer>
-
+<script>
+(function(){
+  var r=document.getElementById('r'),arc=document.getElementById('arc'),needle=document.getElementById('needle'),
+      score=document.getElementById('score'),verdict=document.getElementById('verdict');
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  function update(){
+    var v=+r.value;
+    arc.setAttribute('stroke-dashoffset',100-v);
+    needle.style.transform='rotate('+(-90+v*1.8)+'deg)';
+    score.textContent=v;
+    var c,t;
+    if(v<40){c='--ok';t='Looks fine'}else if(v<70){c='--warn';t='Send for review'}else{c='--bad';t='Block and flag'}
+    arc.setAttribute('stroke',css(c));verdict.textContent=t;verdict.style.color=css(c);
+  }
+  r.addEventListener('input',update);update();
+})();
+</script>
 </body>
 </html>
